@@ -1,9 +1,50 @@
 API REST de Gerenciamento de Usuários
-Este projeto foi desenvolvido com o objetivo de estudo e aprendizado prático sobre o desenvolvimento de APIs REST utilizando o ecossistema Spring Boot, persistência de dados em banco relacional e manipulação de requisições HTTP para a criação de um CRUD completo.
-A pilha tecnológica do projeto é composta pelo Java 21 e Spring Boot 4, utilizando as dependências do Spring Web para a construção dos endpoints e Spring Data JPA para a persistência. O banco de dados escolhido para armazenar as informações foi o MySQL, e a biblioteca Lombok foi integrada para reduzir a verbosidade do código. Toda a validação e teste das rotas foram realizados através do Postman.
+Este projeto foi desenvolvido com o objetivo de estudo e aprendizado prático sobre o desenvolvimento de APIs REST utilizando o ecossistema Spring Boot, persistência de dados em banco relacional e manipulação de requisições HTTP (CRUD).
+Tecnologias Utilizadas
+Java 21
 
-As rotas implementadas na API respondem sob o caminho básico "/user". A criação de um novo usuário é feita através de uma requisição POST direcionada para o endpoint principal. A listagem de todos os registros armazenados é obtida por meio de uma requisição GET na mesma URL. Para atualizar os dados de um perfil existente, utiliza-se uma requisição PUT enviando as novas informações no corpo e informando o ID na rota "/user/atualizar/{id}". Por fim, a remoção de um registro é processada disparando uma requisição DELETE para a rota "/user/delete/{id}".
+Spring Boot 4.x
 
-Para configurar e rodar o projeto localmente, é necessário ter uma instância do MySQL em execução e ajustar as propriedades de conexão dentro do arquivo application.properties localizado na pasta de recursos. Ali devem ser informados a URL de conexão com a porta correta, o nome do esquema do banco, o usuário e a senha de acesso, mantendo a propriedade hibernate ddl-auto configurada como update para gerar as tabelas automaticamente.
+Spring Web (Construção dos endpoints REST)
 
-Com o banco de dados pronto, basta clonar o repositório do GitHub, abrir o diretório em sua IDE de preferência e executar a classe principal da aplicação ou rodar o comando de inicialização do Maven pelo terminal. O servidor subirá localmente e os testes podem ser disparados no Postman apontando para o endereço padrão do localhost na porta 8080.
+Spring Data JPA (Camada de persistência e ORM)
+
+MySQL (Banco de dados para armazenamento dos usuários)
+
+Lombok (Produtividade para redução de código boilerplate)
+
+Postman (Ferramenta utilizada para realizar os testes das rotas)
+
+Rotas da API (Endpoints)
+A API mapeia a entidade de usuários sob a rota base /user. Você pode testar os seguintes fluxos no Postman:
+
+POST /user: Insere um novo usuário (enviar os dados do usuário no corpo da requisição em formato JSON).
+
+GET /user: Retorna a lista de todos os usuários cadastrados no banco de dados.
+
+PUT /user/atualizar/{id}: Atualiza os dados de um usuário existente (enviar o ID na URL e os dados atualizados no corpo da requisição).
+
+DELETE /user/delete/{id}: Remove um usuário do banco de dados passando o ID correspondente na URL.
+
+Configuração do Banco de Dados
+A aplicação espera uma instância do MySQL rodando. Configure o seu arquivo src/main/resources/application.properties com as suas credenciais locais:
+
+Properties
+spring.datasource.url=jdbc:mysql://localhost:3306/NOME_DO_SEU_BANCO
+spring.datasource.username=SEU_USUARIO
+spring.datasource.password=SUA_SENHA
+spring.jpa.hibernate.ddl-auto=update
+Como Executar o Projeto
+Clone o repositório para sua máquina:
+
+Bash
+git clone https://github.com/SEU_USUARIO/NOME_DO_REPOSITORIO.git
+Abra o projeto na sua IDE de preferência (IntelliJ IDEA, VS Code, Eclipse).
+
+Certifique-se de ter o Java 21 configurado.
+
+Execute a classe principal da aplicação ou utilize o comando Maven no terminal:
+
+Bash
+./mvnw spring-boot:run
+Abra o Postman e aponte as requisições para http://localhost:8080/user.

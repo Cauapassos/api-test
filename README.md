@@ -1,50 +1,193 @@
-API REST de Gerenciamento de Usuários
-Este projeto foi desenvolvido com o objetivo de estudo e aprendizado prático sobre o desenvolvimento de APIs REST utilizando o ecossistema Spring Boot, persistência de dados em banco relacional e manipulação de requisições HTTP (CRUD).
+# API REST - Gerenciamento de Usuários
+
+API REST desenvolvida com Java 21, Spring Boot 4.0.6, Spring Data JPA e MySQL para gerenciamento de usuários.
+
+O projeto implementa um CRUD (Create, Read, Update e Delete) utilizando arquitetura em camadas, permitindo o cadastro, consulta, atualização e remoção de usuários por meio de requisições HTTP.
+
+---
+
+Objetivo
+
+Este projeto foi desenvolvido para colocar em prática conceitos fundamentais do desenvolvimento backend com Spring Boot, incluindo:
+
+- Desenvolvimento de APIs REST;
+- Arquitetura em camadas;
+- Persistência de dados utilizando Spring Data JPA;
+- Integração com banco de dados MySQL;
+- Operações CRUD;
+- Manipulação de requisições HTTP.
+
 Tecnologias Utilizadas
-Java 21
 
-Spring Boot 4.x
+- Java 21
+- Spring Boot 4.0.6
+- Spring Web
+- Spring Data JPA
+- Hibernate
+- MySQL
+- Lombok
+- Maven
+- Postman
 
-Spring Web (Construção dos endpoints REST)
 
-Spring Data JPA (Camada de persistência e ORM)
+# Estrutura do Projeto
 
-MySQL (Banco de dados para armazenamento dos usuários)
+src
+└── main
+    ├── java
+    │   └── teste.demo
+    │       ├── Controller
+    │       ├── Service
+    │       ├── Repository
+    │       ├── domain
+    │       └── DemoApplication.java
+    └── resources
+        └── application.properties
 
-Lombok (Produtividade para redução de código boilerplate)
 
-Postman (Ferramenta utilizada para realizar os testes das rotas)
+Organização das Camadas
 
-Rotas da API (Endpoints)
-A API mapeia a entidade de usuários sob a rota base /user. Você pode testar os seguintes fluxos no Postman:
+### Controller
 
-POST /user: Insere um novo usuário (enviar os dados do usuário no corpo da requisição em formato JSON).
+Recebe as requisições HTTP e retorna as respostas da API.
 
-GET /user: Retorna a lista de todos os usuários cadastrados no banco de dados.
+### Service
 
-PUT /user/atualizar/{id}: Atualiza os dados de um usuário existente (enviar o ID na URL e os dados atualizados no corpo da requisição).
+Contém a lógica de negócio da aplicação e faz a comunicação entre Controller e Repository.
 
-DELETE /user/delete/{id}: Remove um usuário do banco de dados passando o ID correspondente na URL.
+### Repository
 
-Configuração do Banco de Dados
-A aplicação espera uma instância do MySQL rodando. Configure o seu arquivo src/main/resources/application.properties com as suas credenciais locais:
+Responsável pela comunicação com o banco de dados utilizando Spring Data JPA.
 
-Properties
-spring.datasource.url=jdbc:mysql://localhost:3306/NOME_DO_SEU_BANCO
+### Domain
+
+Representa a entidade persistida no banco de dados.
+
+---
+
+Funcionalidades
+
+- Cadastro de usuários
+- Listagem de usuários cadastrados
+- Atualização de usuários
+- Remoção de usuários
+
+---
+
+Modelo da Entidade
+
+| Campo | Tipo |
+|--------|------|
+| id | Integer |
+| name | String |
+| email | String |
+
+---
+
+# Endpoints
+
+| Método | Endpoint | Descrição |
+|---------|----------|-----------|
+| POST | `/user` | Cadastra um novo usuário |
+| GET | `/user` | Lista todos os usuários |
+| PUT | `/user/atualizar/{id}` | Atualiza um usuário existente |
+| DELETE | `/user/delete/{id}` | Remove um usuário |
+
+> Os endpoints acima representam exatamente a implementação atual da aplicação.
+
+---
+
+# Exemplo de Requisição
+
+## POST `/user`
+
+```json
+{
+    "name": "João Silva",
+    "email": "joao@email.com"
+}
+```
+
+---
+
+# Configuração do Banco de Dados
+
+Configure o arquivo:
+
+```
+src/main/resources/application.properties
+```
+
+```properties
+spring.datasource.url=jdbc:mysql://localhost:3306/teste
 spring.datasource.username=SEU_USUARIO
 spring.datasource.password=SUA_SENHA
+
 spring.jpa.hibernate.ddl-auto=update
-Como Executar o Projeto
-Clone o repositório para sua máquina:
+```
 
-Bash
-git clone https://github.com/SEU_USUARIO/NOME_DO_REPOSITORIO.git
-Abra o projeto na sua IDE de preferência (IntelliJ IDEA, VS Code, Eclipse).
+> O projeto utiliza o banco de dados teste e a tabela user.
 
-Certifique-se de ter o Java 21 configurado.
+---
 
-Execute a classe principal da aplicação ou utilize o comando Maven no terminal:
+# Como Executar o Projeto
 
-Bash
+## 1. Clone o repositório
+
+```bash
+git clone https://github.com/Cauapassos/api-rest.git
+```
+
+## 2. Entre na pasta do projeto
+
+```bash
+cd api-rest
+```
+
+## 3. Configure o banco MySQL
+
+Crie o banco de dados chamado teste e configure as credenciais no arquivo `application.properties`.
+
+## 4. Execute a aplicação
+
+Utilizando o Maven Wrapper:
+
+```bash
 ./mvnw spring-boot:run
-Abra o Postman e aponte as requisições para http://localhost:8080/user.
+```
+
+Ou execute a classe DemoApplication pela sua IDE.
+
+---
+
+# Testando a API
+
+A API pode ser testada utilizando:
+
+- Postman
+- Insomnia
+- Thunder Client
+
+URL base:
+
+```
+http://localhost:8080/user
+```
+
+---
+
+# Melhorias Futuras
+
+- Implementar validação dos dados utilizando Bean Validation.
+- Padronizar os endpoints seguindo as convenções REST.
+- Adicionar tratamento global de exceções.
+- Implementar DTOs.
+- Documentar a API com Swagger/OpenAPI.
+- Adicionar testes unitários e de integração.
+- Implementar autenticação utilizando Spring Security e JWT.
+
+---
+
+# Licença
+
+Projeto desenvolvido exclusivamente para fins de estudo e prática de desenvolvimento backend utilizando Spring Boot.

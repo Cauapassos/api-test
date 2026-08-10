@@ -8,7 +8,7 @@ O projeto implementa um CRUD (Create, Read, Update e Delete) utilizando arquitet
 
 Objetivo
 
-Este projeto foi desenvolvido para colocar em prática conceitos fundamentais do desenvolvimento backend com Spring Boot, incluindo:
+Este projeto foi desenvolvido para estudar colocando em prática conceitos fundamentais do desenvolvimento backend com Spring Boot, incluindo:
 
 - Desenvolvimento de APIs REST;
 - Arquitetura em camadas;
